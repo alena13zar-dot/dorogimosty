@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ДиМ-Логистика. Точно в срок</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">ДиМ</div>
+        <div>
+          <p class="brand-label">АО «ДиМ»</p>
+          <h1>ДиМ-Логистика. Точно в срок</h1>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="service-indicators">
+          <span class="chip chip-online">API</span>
+          <span class="chip chip-online">GPS</span>
+          <span class="chip chip-alert">Сигнал</span>
+        </div>
+        <div class="datetime">
+          <span id="date"></span>
+          <span id="time"></span>
+        </div>
+        <button class="icon-btn" aria-label="notifications">
+          <span class="material-symbol">notifications</span>
+        </button>
+        <button class="icon-btn" aria-label="help">
+          <span class="material-symbol">help</span>
+        </button>
+        <div class="profile">
+          <div class="avatar">ДН</div>
+          <div>
+            <p>Диспетчер</p>
+            <span>Наталья Д.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="top-section">
+        <div class="primary-map card">
+          <div class="map-header">
+            <div>
+              <h2>Строительные объекты по Москве и МО</h2>
+              <p>25 активных объектов · 82% в срок</p>
+            </div>
+            <div class="filters">
+              <select>
+                <option>Все типы объектов</option>
+                <option>Мосты</option>
+                <option>Эстакады</option>
+              </select>
+              <select>
+                <option>Москва</option>
+                <option>МО</option>
+              </select>
+              <label class="checkbox">
+                <input type="checkbox" checked />
+                <span></span>
+                Просроченные
+              </label>
+            </div>
+          </div>
+          <div class="map-shell">
+            <img src="./objects.jpg" alt="Карта строительных объектов" class="map-placeholder-img" />
+          </div>
+        </div>
+
+        <aside class="projects-panel card">
+          <div class="projects-header">
+            <h2>Объекты АО «ДиМ»</h2>
+            <input type="search" placeholder="Поиск по объектам" />
+          </div>
+          <div class="project-list" id="projectList"></div>
+        </aside>
+      </section>
+
+      <section class="bottom-section">
+        <div class="left-column">
+          <div class="card map-card">
+            <div class="card-header">
+              <div>
+                <h3>Карманы временного размещения</h3>
+                <p>Радиус 3/5/10 км от выбранного объекта</p>
+              </div>
+              <div class="filters compact">
+                <select id="objectFilter"></select>
+                <div class="segmented" id="radiusFilter">
+                  <button data-value="3" class="active">3 км</button>
+                  <button data-value="5">5 км</button>
+                  <button data-value="10">10 км</button>
+                </div>
+              </div>
+            </div>
+            <div class="dual-map">
+              <div class="map-shell small">
+                <img src="./carmans.jpg" alt="Карта карманов временного размещения" class="map-placeholder-img" />
+              </div>
+              <div class="pocket-right-column">
+                <div class="pocket-list" id="pocketList"></div>
+                <div class="pocket-stats">
+                  <h4>Статистика карманов</h4>
+                  <div class="stats-grid">
+                    <div class="stat-item">
+                      <span class="stat-label">Всего карманов</span>
+                      <span class="stat-value" id="totalPockets">4</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-label">Свободно</span>
+                      <span class="stat-value green" id="freePockets">2</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-label">Занято</span>
+                      <span class="stat-value red" id="occupiedPockets">2</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-label">Средний тариф</span>
+                      <span class="stat-value" id="avgTariff">49 500 ₽/сут</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <div class="card report-card">
+            <div class="report-media">
+              <img src="./puteprovod.jpg" alt="Путепровод" />
+            </div>
+            <div class="report-details">
+              <h3 id="reportTitle">Путепровод на Щёлковском ш.</h3>
+              <div class="detail-grid" id="reportDetails"></div>
+              <div class="report-actions">
+                <button class="primary">Скачать отчёт</button>
+                <button class="ghost">Галерея</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gantt-card">
+            <div class="card-header">
+              <h3>Диаграммы Ганта</h3>
+              <div class="legend">
+                <span class="legend-item">
+                  <span class="dot dot-ontrack"></span> В срок
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-risk"></span> Риск
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-delay"></span> Задержка
+                </span>
+              </div>
+            </div>
+            <div class="gantt-wrapper">
+              <div>
+                <h4>Доставки</h4>
+                <div class="gantt" id="deliveryGantt"></div>
+              </div>
+              <div>
+                <h4>Производство</h4>
+                <div class="gantt" id="productionGantt"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card deliveries-card">
+            <div class="card-header">
+              <h3>Прогресс доставок</h3>
+              <p>Обновлено 3 мин назад</p>
+            </div>
+            <div class="delivery-capsules" id="deliveryCapsules"></div>
+          </div>
+
+          <div class="card issue-card">
+            <div class="card-header">
+              <h3>Проблемная доставка</h3>
+              <span class="status-chip danger" id="issueStatus">Опаздывает</span>
+            </div>
+            <div class="issue-content">
+              <div class="map-shell tiny">
+                <img src="./problem.jpg" alt="Карта проблемной доставки" class="map-placeholder-img" />
+              </div>
+              <div class="issue-details" id="issueDetails"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="parking-section">
+        <div class="parking-container">
+          <div class="card parking-card">
+            <div class="card-header">
+              <h3>Карманы отстоя (до въезда в город)</h3>
+              <p>Доступно до 06:00</p>
+            </div>
+            <div class="map-shell wide">
+              <img src="./carmans_otstoy.jpg" alt="Карта карманов отстоя" class="map-placeholder-img" />
+            </div>
+          </div>
+          <div class="card parking-info">
+            <div class="card-header">
+              <h3>Информация о карманах отстоя</h3>
+            </div>
+            <div class="parking-info-content">
+              <div class="info-item">
+                <h4>Расположение</h4>
+                <p>Карманы расположены на МКАД и основных выездах из города для временного размещения конструкций до въезда в город.</p>
+              </div>
+              <div class="info-item">
+                <h4>Доступность</h4>
+                <p>Карманы доступны круглосуточно, но рекомендуется использовать до 06:00 для избежания пиковых нагрузок.</p>
+              </div>
+              <div class="info-item">
+                <h4>Ограничения</h4>
+                <p>Максимальное время размещения: 24 часа. Требуется предварительное бронирование.</p>
+              </div>
+              <div class="info-item">
+                <h4>Контакты</h4>
+                <p>Диспетчерская служба: +7 (495) 123-45-67</p>
+                <p>Экстренная связь: +7 (495) 123-45-68</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
